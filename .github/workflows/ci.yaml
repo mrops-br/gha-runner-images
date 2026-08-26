@@ -24,7 +24,8 @@ jobs:
       contents: write
       packages: write
       id-token: write
-      security-events: write
+      security-events: write  # For vulnerability scanning
+      actions: read           # Required by _build-docker.yaml for Trivy
     secrets: inherit
     with:
       image-name: ${{ github.repository_owner }}/runner-base
