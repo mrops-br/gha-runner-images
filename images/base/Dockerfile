@@ -5,7 +5,7 @@
 # ============================================
 # Stage 1: Download all tools
 # ============================================
-FROM ubuntu:24.04 AS builder
+FROM ubuntu:26.04 AS builder
 
 # Set shell with pipefail for safer RUN commands
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -74,7 +74,7 @@ RUN curl -fsSL --retry 3 --retry-delay 2 "https://github.com/aquasecurity/trivy/
 # ============================================
 # Stage 2: Final runtime image
 # ============================================
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 LABEL org.opencontainers.image.source="https://github.com/mrops-br/github-actions-runner-images"
 LABEL org.opencontainers.image.description="Optimized base image for GitOps pipelines with ArgoCD"
