@@ -5,13 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.2.9] - 2025-12-28
+## [0.2.10] - 2026-08-26
+
+### ⚙️ Miscellaneous
+- **cleanup:** Expose repair-broken-images and translate to English by @melquiadesrodrigues
 
 ### 💼 Other
-- Merge branch 'develop' of github.com:mrops-br/gha-runner-images into develop by @melquiadesrodrigues- Merge pull request #29 from mrops-br/release/0.2.9
-### New Contributors
-* @melquiadesrodrigues made their first contribution
+- Merge pull request #30 from mrops-br/dependabot/docker/images/base/ubuntu-26.04 by @melquiadesrodrigues in [#30](https://github.com/mrops-br/gha-runner-images/pull/30)- Merge pull request #31 from mrops-br/release/0.2.10
+### 🐛 Fixed
+- **base:** Bump trivy and fail fast on every download by @melquiadesrodrigues
+- **ci:** Grant actions read so the pipeline can start by @melquiadesrodrigues
+- Adopt the repaired image cleanup workflow by @melquiadesrodrigues
+### 📚 Documentation
+- Bump ubuntu from 24.04 to 26.04 in /images/base by @dependabot[bot]
+## [0.2.9] - 2025-12-28
 
+### 🚜 Changed
+- Update CHANGELOG.md for v0.2.9 [skip ci] by @github-actions[bot]
+### 💼 Other
+- Merge branch 'develop' of github.com:mrops-br/gha-runner-images into develop by @melquiadesrodrigues- Merge pull request #29 from mrops-br/release/0.2.9 by @melquiadesrodrigues in [#29](https://github.com/mrops-br/gha-runner-images/pull/29)
 ## [0.2.8] - 2025-12-28
 
 ### 🚜 Changed
@@ -89,6 +101,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * @melquiadesrodrigues made their first contribution in [#5](https://github.com/mrops-br/gha-runner-images/pull/5)
 * @dependabot[bot] made their first contribution
 
+[0.2.10]: https://github.com/mrops-br/gha-runner-images/compare/v0.2.9...v0.2.10
 [0.2.9]: https://github.com/mrops-br/gha-runner-images/compare/v0.2.8...v0.2.9
 [0.2.8]: https://github.com/mrops-br/gha-runner-images/compare/v0.2.7...v0.2.8
 [0.2.7]: https://github.com/mrops-br/gha-runner-images/compare/v0.2.6...v0.2.7
