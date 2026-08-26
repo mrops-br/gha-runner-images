@@ -1,0 +1,64 @@
+name: CI/CD Pipeline
+
+# Single entry point for push, pull request and manual runs, matching the
+# golang and nodejs repositories. The pipeline decides what to do from the
+# branch context itself (see gitflow/determine-push): a push to develop or to
+# a release/hotfix branch builds and pushes, a push to main triggers the
+# release, a pull request only validates - except a pull request to main from
+# release/* or hotfix/*, which builds and pushes a signed RC image.
+#
+# This replaces the earlier ci.yaml + pr-check.yaml split. The two files had
+# already drifted: pr-check passed enable-signing: false, which left exactly
+# that RC image pushed unsigned.
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    name: CI/CD Pipeline
+    uses: mrops-br/gha-workflows/.github/workflows/_pipeline-container.yaml@main
+    permissions:
+      contents: write         # For creating tags and releases
+      packages: write         # For pushing to GHCR
+      id-token: write         # For cosign signing
+      security-events: write  # For vulnerability scanning
+      actions: read           # Required by _build-docker.yaml for Trivy
+    secrets: inherit
+    with:
+      # Image configuration
+      image-name: ${{ github.repository_owner }}/runner-base
+      registry: ghcr.io
+      context: ./images/base
+      dockerfile: ./images/base/Dockerfile
+      platforms: linux/amd64
+
+      # CI options
+      enable-lint-dockerfile: true
+      dockerfile-failure-threshold: warning
+
+      # Security
+      enable-signing: true
+      enable-scanning: true
+      scan-severity: 'CRITICAL,HIGH'
+
+      # Release automation (on merge to main)
+      enable-auto-release: true
+      enable-changelog: true
+      changelog-config: cliff.toml
+
+      # Runners
+      lint-runner: 'ubuntu-latest'
+      build-runner: 'shared-runners'
